@@ -10,7 +10,7 @@ A **self-contained project and task tracker** that runs entirely in a single HTM
 
 You can access it for preview at <https://alandella.github.io/taskview/>
 
-Watch the [30-second explainer video](./assets/taskview-explainer.mp4)
+Watch the [short explainer video](./assets/taskview-explainer.mp4)
 
 ---
 
