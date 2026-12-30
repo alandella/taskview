@@ -44,11 +44,11 @@
   /* ---------- header ---------- */
 
   header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 6px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 6px 16px;
+    margin-bottom: 20px;
   }
 
   h1 {
@@ -79,6 +79,10 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 10px;
+    /* Beside the title and the tally; the margin puts the button's lower edge
+       on the baseline of the tally text. */
+    grid-area: 1 / 2 / span 2;
+    margin-bottom: 3px;
   }
   .logo { line-height: 0; }
   .logo svg {
@@ -88,6 +92,8 @@
   }
   @media (max-width: 700px) {
     .logo svg { height: 24px; }
+    .brand { grid-area: 1 / 2; margin-bottom: 0; }
+    .subhead { grid-column: 1 / -1; }
   }
 
   .star {
@@ -114,7 +120,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
-    margin: 0 0 20px;
+    margin: 0;
   }
 
   .tally-late {
@@ -988,8 +994,8 @@
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 57 33" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" overflow="hidden"><g transform="translate(-575 -327)"><path d="M0 0 9.4 27.8" stroke="#0027A4" stroke-width="3.33333" stroke-linecap="round" stroke-miterlimit="8" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 591.9 329.5)"/><path d="M0 0 9.4 27.8" stroke="#0027A4" stroke-width="3.33333" stroke-linecap="round" stroke-miterlimit="8" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 610.9 329.5)"/><path d="M610.5 329.5 619.9 357.3" stroke="#0027A4" stroke-width="3.33333" stroke-linecap="round" stroke-miterlimit="8" fill="none" fill-rule="evenodd"/><path d="M0 0 9.4 27.8" stroke="#0027A4" stroke-width="3.33333" stroke-linecap="round" stroke-miterlimit="8" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 629.9 329.5)"/><path d="M577.5 343.5 582.2 357.4" stroke="#0027A4" stroke-width="3.33333" stroke-linecap="round" stroke-miterlimit="8" fill="none" fill-rule="evenodd"/><path d="M596.5 343.5 601.2 357.4" stroke="#0027A4" stroke-width="3.33333" stroke-linecap="round" stroke-miterlimit="8" fill="none" fill-rule="evenodd"/><path d="M0 0 26.2999 0.000104987" stroke="#0027A4" stroke-width="3.33333" stroke-linecap="round" stroke-miterlimit="8" fill="none" fill-rule="evenodd" transform="matrix(-1 0 0 1 603.8 329.5)"/></g></svg></span>
       <a class="star" href="https://github.com/alandella/taskview" target="_blank" rel="noopener"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Star on GitHub</a>
     </div>
+    <p class="subhead" id="tally"></p>
   </header>
-  <p class="subhead" id="tally"></p>
 
   <input class="filter" id="filter" type="search" placeholder="Filter by project or task name" autocomplete="off" aria-label="Filter">
 
@@ -1037,10 +1043,6 @@
 <footer class="site-footer">
   <div>
     <span>&copy; 2026 Andrea Giuseppe Landella</span>
-    <span class="dot" aria-hidden="true">&middot;</span>
-    <a href="https://github.com/alandella/taskview/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
-    <span class="dot" aria-hidden="true">&middot;</span>
-    <span>No cookies, no analytics</span>
     <span class="dot" aria-hidden="true">&middot;</span>
     <span>Built with the assistance of Claude Code</span>
     <span class="dot" aria-hidden="true">&middot;</span>
