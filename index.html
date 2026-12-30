@@ -956,6 +956,24 @@
     .task > .slider-wrap { grid-area: 3 / 2 / auto / -1; }
 
     .panel { padding-left: 22px; }
+
+    /* Closed rows: give the name the room that invisible controls would hold.
+       The area and an empty note come back when the project is opened. */
+    .project:not(.open) .areapill,
+    .project:not(.open) input.area:not(:focus),
+    .project:not(.open) > .row .notebtn:not(.has):not(.open) { display: none; }
+  }
+
+  /* Phones: controls go on a line below the name, always visible, as there is
+     no hover to reveal them. */
+  @media (max-width: 520px) {
+    .row, .task { column-gap: 8px; }
+    .row { padding: 12px 10px; }
+    .project .namecell { flex-wrap: wrap; row-gap: 6px; }
+    .project .namecell > input.name { flex-basis: 100%; order: -1; }
+    .project.open .areapill, .project.open .notebtn { opacity: 1; }
+    .group-head { flex-wrap: wrap; row-gap: 8px; }
+    .group-head > .sorter { margin-left: auto; }
   }
 
   @media (prefers-reduced-motion: reduce) {
