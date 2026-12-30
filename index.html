@@ -961,6 +961,9 @@
     .task > .left        { grid-area: 2 / 3 / auto / -1; }
     .task > .slider-wrap { grid-area: 3 / 2 / auto / -1; }
 
+    /* The countdown ends where the bar below it ends. */
+    .row > .left, .task > .left { text-align: right; }
+
     .panel { padding-left: 22px; }
 
     /* Closed rows: give the name the room that invisible controls would hold.
